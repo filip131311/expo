@@ -43,7 +43,6 @@ const COCOAPODS_LEFTOVER_PATTERN = new RegExp(
 );
 
 /**
-/**
  * Returns whether prebuild sets up iOS with Swift Package Manager. Throws when the app config does
  * not opt into CocoaPods, the iOS project does not use Swift Package Manager yet, and the project's
  * React Native cannot set it up.
