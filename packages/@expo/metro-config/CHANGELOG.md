@@ -1,5 +1,13 @@
 # Changelog
 
+## 59.0.2
+
+### Patch Changes
+
+- [Internal] Parse widget functions with `flow-parser` in the experimental noxcturnal `expo-widgets` plugin and remove the `hermes-parser` dependency. ([#54847](https://github.com/expo/expo/pull/54847) by [@gabrieldonadel](https://github.com/gabrieldonadel))
+- Updated dependencies.
+  - @expo/config@59.0.1
+
 ## 59.0.1
 
 ### Patch Changes
