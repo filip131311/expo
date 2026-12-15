@@ -26,6 +26,9 @@ async function run() {
     '--no-install': Boolean,
     '--no-agents-md': Boolean,
     '--cocoapods': Boolean,
+    // Removed from the help: Swift Package Manager became the default. Accepted so that existing
+    // scripts keep working.
+    '--swiftpm': Boolean,
     '--help': Boolean,
     '--version': Boolean,
     // Aliases
@@ -37,6 +40,14 @@ async function run() {
     argv,
     permissive: true,
   });
+
+  if (args['--swiftpm']) {
+    Log.log(
+      chalk.yellow(
+        `--swiftpm has no effect: Swift Package Manager is the default for iOS. To use CocoaPods, pass --cocoapods or add "ios": { "useCocoaPods": true } to the app config.`
+      )
+    );
+  }
 
   if (args['--version']) {
     Log.exit(getPackageJson()?.version ?? '0.0.0', 0);

@@ -34,17 +34,20 @@ it('prevents overwriting directories with projects', async () => {
   }
 });
 
-it('rejects the removed --swiftpm flag', async () => {
-  const projectName = 'rejects-swiftpm-flag';
+it('accepts the removed --swiftpm flag and warns that Swift Package Manager is the default', async () => {
+  const projectName = 'accepts-swiftpm-flag';
 
   createTestPath(projectName);
   fs.writeFileSync(getTestPath(projectName, 'package.json'), '{ "version": "1.0.0" }');
 
-  expect.assertions(1);
+  expect.assertions(3);
   try {
     await execute([projectName, '--swiftpm']);
   } catch (error: any) {
-    expect(error.stderr).toMatch(/Unknown arguments: --swiftpm/);
+    const output = `${error.stdout}\n${error.stderr}`;
+    expect(output).not.toMatch(/Unknown arguments/);
+    expect(output).toMatch(/--swiftpm.*Swift Package Manager is the default for iOS/);
+    expect(output).toContain('"ios": { "useCocoaPods": true }');
   }
 });
 
