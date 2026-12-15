@@ -34,7 +34,7 @@ it('prevents overwriting directories with projects', async () => {
   }
 });
 
-it('accepts the removed --swiftpm flag and warns that Swift Package Manager is the default', async () => {
+it('accepts the hidden --swiftpm flag and warns that Swift Package Manager is the default', async () => {
   const projectName = 'accepts-swiftpm-flag';
 
   createTestPath(projectName);
